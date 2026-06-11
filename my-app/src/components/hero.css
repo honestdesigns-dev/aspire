@@ -1,0 +1,101 @@
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+    padding-top: 160px;
+    width: fit-content;
+    height: 100%;
+    margin-top: 0px;
+    box-sizing: border-box;
+    z-index: -3;
+    background:
+        radial-gradient(circle, rgba(71, 0, 143, 0.08) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+        linear-gradient(180deg, #E3D4FD 0%, #E9DEFF 22.6%, #EFE7FF 42.51%, #E7E0FF 74.66%, #FAF8FF 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+    .hero-container {
+        background:
+            radial-gradient(circle, rgba(192, 132, 252, 0.06) 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+            var(--bg);
+    }
+}
+
+.primary-btn {
+    background: transparent;
+    color: var(--primary-btn-bg);
+    width: 170px;
+    height: 62px;
+    border-radius: 100px;
+    cursor: pointer;
+    border: 1px solid var(--primary-btn-bg);
+}
+
+.secondary-btn {
+    background-color: var(--primary-btn-bg);
+    color: white;
+    width: 170px;
+    height: 62px;
+    border-radius: 100px;
+    cursor: pointer;
+    border: none;
+}
+
+/* Floating badge animations along X-axis */
+#badges {
+    z-index: 5;
+}
+
+#badges .badge {
+    animation: floatX 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+#badges .badge:nth-child(even) {
+    animation: floatXEven 7s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+#badges .badge:nth-child(3n) {
+    animation-duration: 5s;
+    animation-delay: -3s;
+}
+
+#badges .badge:nth-child(4n) {
+    animation-duration: 5s;
+    animation-delay: -3s;
+}
+
+@keyframes floatX {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+@keyframes floatXEven {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.sec-blur {
+    margin-top: -130px;
+    width: 1920px;
+    height: 260px;
+    background: linear-gradient(90deg, #FFF 0%, #FFF 100%);
+    filter: blur(45.45000076293945px);
+}

@@ -1,0 +1,190 @@
+/* About Section Responsive Overrides */
+section:last-of-type {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+/* Header paragraph wrapper */
+section:last-of-type > div:first-of-type {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+section:last-of-type > div:first-of-type h1 {
+  font-family: 'Boldonse', sans-serif !important;
+  color: var(--primary-btn-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  section:last-of-type > div:first-of-type h1 {
+    color: var(--accent);
+  }
+}
+
+section:last-of-type > div:first-of-type p {
+  max-width: 1060px;
+  width: 100% !important; /* Overrides style="width: 1060px" */
+  margin: 0 auto !important;
+  font-family: 'figtree', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+/* Columns container */
+section:last-of-type > div:nth-of-type(2) {
+  display: flex;
+  flex-wrap: nowrap; /* Desktop keeps them inline */
+  gap: 24px;
+  width: 100%;
+  max-width: 1260px;
+  justify-content: center;
+  margin-top: 40px;
+  box-sizing: border-box;
+}
+
+/* Individual Columns */
+section:last-of-type > div:nth-of-type(2) > div {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1; /* Fluid widths on desktop */
+  max-width: 362px;
+  box-sizing: border-box;
+}
+
+/* Middle Column specifically */
+section:last-of-type > div:nth-of-type(2) > div:nth-of-type(2) {
+  max-width: 489px;
+  height: 690px !important;
+}
+
+/* Grid Cards */
+.grid-card {
+  width: 100% !important; /* Override inline width: 362px / 489px */
+  box-sizing: border-box !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  .grid-card h2 {
+    color: #16171d !important;
+  }
+  .grid-card p {
+    color: #333333 !important;
+  }
+}
+
+/* Card 3 (Middle) image */
+.grid-card img[src*="about-pic"] {
+  width: 100% !important;
+  height: auto !important;
+  margin-top: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card 4 (Ecosystem) diagrams */
+.grid-card div[style*="position: relative"] {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.grid-card div[style*="position: relative"] > div {
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.grid-card div[style*="position: relative"] > div p {
+  margin: 0 !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  section:last-of-type > div:first-of-type h1 {
+    font-size: 36px !important;
+  }
+  
+  section:last-of-type > div:first-of-type p {
+    font-size: 16px !important;
+  }
+
+  section:last-of-type > div:nth-of-type(2) {
+    flex-wrap: wrap !important; /* Wrap columns on smaller screens */
+    justify-content: center !important;
+  }
+
+  section:last-of-type > div:nth-of-type(2) > div {
+    max-width: 48% !important; /* Split into 2 columns */
+    flex: 1 1 45% !important;
+  }
+
+  section:last-of-type > div:nth-of-type(2) > div:nth-of-type(2) {
+    max-width: 100% !important; /* Middle column spans full width below or above */
+    flex: 1 1 100% !important;
+    height: auto !important;
+  }
+  
+  .grid-card {
+    border-radius: 36px !important;
+    padding: 30px 20px !important;
+  }
+
+  .grid-card img[src*="about-pic"] {
+    margin-top: 20px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  section:last-of-type > div:nth-of-type(2) {
+    flex-direction: column !important; /* Single column on mobile */
+    align-items: center !important;
+  }
+
+  section:last-of-type > div:nth-of-type(2) > div {
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+  
+  /* Hide the dashed absolute arrows on mobile since badges stack/wrap */
+  .grid-card img[src*="arrowdashed"] {
+    display: none !important;
+  }
+  
+  .grid-card div[style*="position: relative"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  section:last-of-type {
+    margin-top: 40px !important;
+  }
+
+  section:last-of-type > div:first-of-type h1 {
+    font-size: 28px !important;
+  }
+
+  section:last-of-type > div:first-of-type p {
+    font-size: 16px !important;
+  }
+}
