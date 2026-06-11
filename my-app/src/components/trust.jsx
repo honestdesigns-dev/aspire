@@ -1,4 +1,4 @@
-import atlasian from '../assets/atlassian.png'
+import atlasian from '../assets/Atlassian.png'
 import dropbox from '../assets/dropbox.png'
 import google from '../assets/google.png'
 import shopify from '../assets/shopify.png'
